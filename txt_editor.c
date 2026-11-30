@@ -1,6 +1,7 @@
 #include "txt_editor.h"
 #include "txt_ops.h"
 #include "file_ops.h"
+#include "cursor.h"
 
 //-----------------------------------------------------------------------------------------------------------------//
 
@@ -135,6 +136,38 @@ int start_editor(EDITOR *edit)
         {
             close_file(edit);
         }
+        else if(!strcmp(cmd,"left"))
+        {
+            move_left(edit);
+        }
+        else if(!strcmp(cmd,"right"))
+        {
+            move_right(edit);
+        }
+        else if(!strcmp(cmd,"sol"))
+        {
+            move_sol(edit);
+        }
+        else if(!strcmp(cmd,"eol"))
+        {
+            move_eol(edit);
+        }
+        else if(!strcmp(cmd,"sof"))
+        {
+            move_sof(edit);
+        }
+        else if(!strcmp(cmd,"eof"))
+        {
+            move_eof(edit);
+        }
+        else if(!strcmp(cmd,"up"))
+        {
+            move_up(edit);
+        }
+        else if(!strcmp(cmd,"down"))
+        {
+            move_down(edit);
+        }
         else if(!strcmp(cmd,"exit"))
         {
             printf("exiting...\n");
@@ -166,21 +199,27 @@ void print_banner()
 
 void print_menu()
 {
-    printf("\nText Editor Commands:\n"); 
-    printf("1. insert <text> - Add text as a new line at the end\n");
-    printf("2. delete <num_chars> - Delete characters before the cursor\n"); 
-    printf("3. copy  <startpos> <endpos> - Copy selected characters to clipboard\n");
-    printf("4. cut   <startpos> <endpos> - Cut selected characters and store in clipboard\n");
-    printf("5. paste - Insert clipboard content at cursor position\n");
-    printf("6. find <text> - Search for the given text in the document\n\n");
-    printf("7. replace <old_text> <new_text> - Replace the specified text with new text\n");
-    printf("8. undo - Undo the last operation\n");
-    printf("9. redo - Redo the last undone operation\n"); 
-    printf("10. save <file_name> - Save the current document to a file\n");
-    printf("11. open  <file_name> - Open an existing .txt file\n");
-    printf("12. close - Close the current document\n");
-    printf("13. print - Print the current document\n");
-    printf("14. exit - Exit the text editor Enter command:\n\n");
+   printf("\nText Editor Commands\n\n");
+    printf("insert              -> Create new blank line\n");
+    printf("insert <text>       -> Insert text\n");
+    printf("delete <num_chars>  -> Delete characters before cursor\n");
+    printf("copy <start> <end>  -> Copy selected text\n");
+    printf("cut <start> <end>   -> Cut selected text\n");
+    printf("paste               -> Paste copied text\n");
+    printf("find <text>         -> Search text\n");
+    printf("replace <old> <new> -> Replace text\n");
+    printf("left / right        -> Move cursor left / right\n");
+    printf("sol / eol           -> Move to start / end of line\n");
+    printf("sof / eof           -> Move to start / end of file\n");
+    printf("up / down           -> Move cursor up / down\n");
+    printf("undo                -> Undo operation\n");
+    printf("redo                -> Redo operation\n");
+    printf("save <file_name>    -> Save document\n");
+    printf("open <file_name>    -> Open existing file\n");
+    printf("close               -> Close document\n");
+    printf("print               -> Display document\n");
+    printf("help                -> Display commands\n");
+    printf("exit                -> Exit editor\n\n");
 }
 
 //-----------------------------------------------------------------------------------------------------------------//
