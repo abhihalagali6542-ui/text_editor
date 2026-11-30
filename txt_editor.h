@@ -13,7 +13,7 @@ typedef long int l_int;
 
 typedef struct node
 {
-    char txt[MAX];
+    char *txt;
     struct node *prev;
     struct node *next;
 }LINE;
@@ -22,13 +22,13 @@ typedef struct
 {
     LINE *head;
     LINE *tail;
-
-    l_int cursor_line;
+    LINE *cursor_line;
+    
     l_int cursor_col;
 
-    char clipboard[MAX];
+    char *clipboard;
 
-    char fname[MAX];
+    char *fname;
     FILE *fptr;
 
 }EDITOR;

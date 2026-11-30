@@ -86,6 +86,29 @@ int start_editor(EDITOR *edit)
             if(paste_txt(edit)==SUCCESS)
                 printf("\n[ SUCCESS ] text pasted\n\n");
         }
+        else if(!strcmp(cmd,"replace"))
+        {
+            if(arg == NULL)
+            {
+                printf("\n[ ERROR ] Invalid input:\n");
+                printf("replace <old_text> <new_text> - Replace the specified text with new text\n\n");
+                continue;
+            }
+            char *old_txt = strtok(arg," ");
+            char *new_txt = strtok(NULL,"");
+
+            replace_txt(edit,old_txt,new_txt);
+        }
+        else if(!strcmp(cmd,"find"))
+        {
+            if(arg == NULL)
+            {
+                printf("\n[ ERROR ] Invalid input:\n");
+                printf("find <text> - Search for the given text in the document\n\n");
+                continue;
+            }
+            find_txt(edit,arg);
+        }
         else if(!strcmp(cmd,"save"))
         {
             if(arg==NULL)
@@ -149,13 +172,15 @@ void print_menu()
     printf("3. copy  <startpos> <endpos> - Copy selected characters to clipboard\n");
     printf("4. cut   <startpos> <endpos> - Cut selected characters and store in clipboard\n");
     printf("5. paste - Insert clipboard content at cursor position\n");
-    printf("6. undo - Undo the last operation\n");
-    printf("7. redo - Redo the last undone operation\n"); 
-    printf("8. save <file_name> - Save the current document to a file\n");
-    printf("9. open  <file_name> - Open an existing .txt file\n");
-    printf("10. close - Close the current document\n");
-    printf("11. print - Print the current document\n");
-    printf("12. exit - Exit the text editor Enter command:\n\n");
+    printf("6. find <text> - Search for the given text in the document\n\n");
+    printf("7. replace <old_text> <new_text> - Replace the specified text with new text\n");
+    printf("8. undo - Undo the last operation\n");
+    printf("9. redo - Redo the last undone operation\n"); 
+    printf("10. save <file_name> - Save the current document to a file\n");
+    printf("11. open  <file_name> - Open an existing .txt file\n");
+    printf("12. close - Close the current document\n");
+    printf("13. print - Print the current document\n");
+    printf("14. exit - Exit the text editor Enter command:\n\n");
 }
 
 //-----------------------------------------------------------------------------------------------------------------//
@@ -164,10 +189,10 @@ void editor_init(EDITOR *edit)
 {
     edit->head=NULL;
     edit->tail=NULL;
-    edit->cursor_line=0;
+    edit->cursor_line=NULL;
     edit->cursor_col=0;
-    edit->clipboard[0]='\0';
-    edit->fname[0]='\0';
+    edit->clipboard=NULL;
+    edit->fname=NULL;
     edit->fptr=NULL;
 }
 
@@ -179,14 +204,19 @@ int display_document(EDITOR *edit)
     LINE *temp = edit->head;
     if(temp==NULL)
         printf("[ INFO ] Empty document\n");
-    int i=1;
+    int line = 1,cursor_line = 1;
     while(temp)
     {
-        printf("line %d: ",i++);
+        printf("line %d: ",line);
         printf("%s\n",temp->txt);
+        if(temp == edit->cursor_line)
+        {
+            cursor_line = line;
+        }
+        line++;
         temp=temp->next;
     }
-    printf("Cursor position: Line %ld, Column %ld\n",edit->cursor_line,edit->cursor_col);
+    printf("Cursor position: Line %d, Column %ld\n",cursor_line,edit->cursor_col);
     printf("|----------------------------------------------------------------------------------------------------|\n\n");
 }
 

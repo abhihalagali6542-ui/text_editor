@@ -11,6 +11,12 @@ int open_file(EDITOR *edit,char *fname)
         printf("\n[ ERROR ] file format should be '.txt'\n\n");
         return FAILURE;
     }
+    edit->fname = malloc(strlen(fname) + 1);
+
+    if(edit->fname == NULL)
+    {
+        return FAILURE;
+    }
     strcpy(edit->fname,fname);
     edit->fptr = fopen(edit->fname,"r");
     if(edit->fptr == NULL)
